@@ -4,6 +4,7 @@
 
 import * as utils from '@iobroker/adapter-core';
 import socket from 'node:dgram';
+import { registerUsedResource } from './lib/usedResources';
 
 type Output = {
     name: string;
@@ -127,6 +128,7 @@ class Cmicoe extends utils.Adapter {
             this.log.debug(`socket listening on ${addr.address}:${addr.port}`);
             void this.setState('info.connection', true, true);
             this.socketConnected = true;
+            void registerUsedResource(this, 'udpPort', { port: addr.port, bind: this.config.bind });
         });
         this.sock.on('error', err => {
             this.log.error(`socket error: ${err}`);

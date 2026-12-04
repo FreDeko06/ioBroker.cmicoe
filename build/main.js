@@ -23,6 +23,7 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 ));
 var utils = __toESM(require("@iobroker/adapter-core"));
 var import_node_dgram = __toESM(require("node:dgram"));
+var import_usedResources = require("./lib/usedResources");
 class Cmicoe extends utils.Adapter {
   constructor(options = {}) {
     super({
@@ -115,6 +116,7 @@ class Cmicoe extends utils.Adapter {
       this.log.debug(`socket listening on ${addr.address}:${addr.port}`);
       void this.setState("info.connection", true, true);
       this.socketConnected = true;
+      void (0, import_usedResources.registerUsedResource)(this, "udpPort", { port: addr.port, bind: this.config.bind });
     });
     this.sock.on("error", (err) => {
       this.log.error(`socket error: ${err}`);
