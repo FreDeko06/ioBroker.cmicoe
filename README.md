@@ -86,7 +86,7 @@ If checked, the adapter also sends an output once it changes.
 ## License
 MIT License
 
-Copyright (c) 2025-2026 FreDeko <freddegenkolb@gmail.com>
+Copyright (c) 2025-2027 FreDeko <freddegenkolb@gmail.com>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
